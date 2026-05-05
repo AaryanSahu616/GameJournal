@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Authenticate - GameJournal{% endblock %}
+
+{% block content %}
+    <div class="form-wrapper">
+        <div class="form-panel">
+            <h2>System Login</h2>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div style="color: #ff3366; font-size: 0.85rem; margin-top: 0.5rem;">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn-primary btn-block">Authenticate</button>
+            </form>
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="color: var(--text-muted);">New Operator? <a href="{% url 'gamejournal:register' %}" style="color: var(--accent-blue); font-weight: 600;">Register Here</a></p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

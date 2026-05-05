@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - GameJournal{% endblock %}
+
+{% block content %}
+    <div class="journal-header">
+        <h2>Commander's Log</h2>
+        <a href="{% url 'gamejournal:home' %}" class="btn-primary">Add New Entry</a>
+    </div>
+    
+    {% if entries %}
+        <div class="journal-grid">
+            {% for entry in entries %}
+                <div class="journal-item">
+                    <div class="journal-info">
+                        {% if entry.game.cover_url %}
+                            <img src="{{ entry.game.cover_url }}" alt="Cover" class="journal-cover">
+                        {% else %}
+                            <div class="journal-cover" style="background:#222;"></div>
+                        {% endif %}
+                        <div class="journal-details">
+                            <h3>{{ entry.game.title }}</h3>
+                            <div class="journal-meta">
+                                Added {{ entry.date_added|date:"M d, Y" }}
+                                {% if entry.personal_rating %} &bull; Rating: <span style="color:var(--text-main); font-weight:bold;">{{ entry.personal_rating }}</span>/10{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="journal-actions">
+                        <span class="status-badge status-{{ entry.status }}">{{ entry.get_status_display }}</span>
+                        <a href="{% url 'gamejournal:edit_entry' entry.id %}" class="action-link" style="color: var(--text-muted);">Edit</a>
+                        <a href="{% url 'gamejournal:delete_entry' entry.id %}" class="action-link" style="color: #ff3366;">Delete</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No Active Missions</h3>
+            <p>Your journal is currently empty. Head to the library to start tracking your games.</p>
+            <a href="{% url 'gamejournal:home' %}" class="btn-primary" style="margin-top: 1rem;">Explore Library</a>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Discover - GameJournal{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>Discover Your Next Obsession</h1>
+        <p>Explore the highest rated games, track your progress, and build your ultimate gaming portfolio.</p>
+    </section>
+
+    {% if games %}
+        <div class="game-grid">
+        {% for game in games %}
+            <div class="game-card">
+                {% if game.cover_url %}
+                    <img src="{{ game.cover_url }}" alt="{{ game.title }} Cover" class="game-cover" loading="lazy">
+                {% else %}
+                    <div class="game-cover" style="display:flex;align-items:center;justify-content:center;background:var(--bg-deep);color:var(--text-muted);font-style:italic;">No Cover</div>
+                {% endif %}
+                
+                <div class="game-overlay">
+                    <div class="game-meta">
+                        <span>{{ game.release_date|date:"Y" }}</span>
+                        <span class="rating-badge">{{ game.rating }} / 10</span>
+                    </div>
+                    <h3 class="game-title">{{ game.title }}</h3>
+                    
+                    <div class="game-actions">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'gamejournal:add_entry' %}?game={{ game.id }}" class="btn-card">Add to Journal</a>
+                        {% else %}
+                            <a href="{% url 'login' %}" class="btn-card">Login to Track</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>The Database is Empty</h3>
+            <p>Run the IGDB fetch script to populate the library.</p>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,4 @@
+CREATE TABLE "GameJournalApp_journalentry" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "status" varchar(20) NOT NULL, "personal_rating" decimal NULL, "review" text NOT NULL, "date_added" datetime NOT NULL, "date_updated" datetime NOT NULL, "game_id" bigint NOT NULL REFERENCES "GameJournalApp_games" ("id") DEFERRABLE INITIALLY DEFERRED, "user_id" integer NOT NULL REFERENCES "auth_user" ("id") DEFERRABLE INITIALLY DEFERRED);
+CREATE UNIQUE INDEX "GameJournalApp_journalentry_user_id_game_id_3f054664_uniq" ON "GameJournalApp_journalentry" ("user_id", "game_id");
+CREATE INDEX "GameJournalApp_journalentry_game_id_cbc2b94d" ON "GameJournalApp_journalentry" ("game_id");
+CREATE INDEX "GameJournalApp_journalentry_user_id_242e2b68" ON "GameJournalApp_journalentry" ("user_id");
